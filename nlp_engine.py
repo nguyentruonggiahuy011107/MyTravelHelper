@@ -293,7 +293,6 @@ def search_models(
         pipeline_tag=pipeline_tag,
         search=search if search.strip() else None,
         sort="downloads",
-        direction=-1,
         limit=limit,
     )
     results: list[dict[str, Any]] = []
@@ -304,4 +303,5 @@ def search_models(
             "likes": getattr(m, "likes", 0) or 0,
             "pipeline_tag": getattr(m, "pipeline_tag", pipeline_tag) or pipeline_tag,
         })
+    results.sort(key=lambda x: x["downloads"], reverse=True)
     return results
